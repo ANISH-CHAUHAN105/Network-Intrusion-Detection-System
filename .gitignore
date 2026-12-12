@@ -1,0 +1,50 @@
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+Untitled*.ipynb
+
+# Datasets and packet captures
+Input/
+MachineLearningCSV/
+PCAPs/
+Output/
+Dataset/
+dataset/
+datasets/
+*.pcap
+*.pcapng
+
+# Machine learning models
+*.joblib
+*.pkl
+*.pickle
+
+# Logs and temporary files
+*.log
+temp/
+tmp/
+
+# Secrets
+.env
+.env.*
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Include trained NIDS models
+!Model/
+!Model/*.pkl
+
+!Dashboard/.env.example
