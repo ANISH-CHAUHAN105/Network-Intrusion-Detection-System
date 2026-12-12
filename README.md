@@ -142,4 +142,7 @@ This project uses the **CICIDS2017** intrusion-detection dataset. The dataset is
 ## Disclaimer
 
 This project is developed for academic and educational purposes. Model predictions are not a substitute for a complete production-grade network security solution.
+<<<<<<< HEAD
 
+=======
+>>>>>>> adf3664a4acbb83c61cbd14aad7460eb045e2601
