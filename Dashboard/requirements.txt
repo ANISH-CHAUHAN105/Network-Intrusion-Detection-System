@@ -4,3 +4,4 @@ plotly
 sqlalchemy
 pymysql
 joblib
+python-dotenv
