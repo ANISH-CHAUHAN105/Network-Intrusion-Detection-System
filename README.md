@@ -1,87 +1,128 @@
 # Network Intrusion Detection System (NIDS)
 
-A machine-learning-based Network Intrusion Detection System that analyzes network-flow data and helps identify potentially malicious traffic. The project uses the **CICIDS2017 dataset**, flow features generated with **CICFlowMeter**, and a **Random Forest** classifier, with a **Streamlit** dashboard for viewing analysis and alerts.
+A machine-learning-based Network Intrusion Detection System that analyzes network traffic and helps identify potentially malicious activities. The project uses the **CICIDS2017 dataset**, network-flow features generated using **CICFlowMeter**, and a **Random Forest** classifier. A **Streamlit** web dashboard provides an interface for viewing traffic analysis, security alerts, and model performance.
 
 ## Features
 
-- **Machine-learning detection:** Uses a trained Random Forest model to classify network flows.
-- **Flow-based analysis:** Works with CICIDS2017-style flow features.
-- **Interactive dashboard:** Streamlit interface for dashboard metrics, traffic analysis, security alerts, and model-performance information.
-- **MySQL integration:** Stores and retrieves dashboard data through MySQL.
-- **CSV analysis mode:** Supports analysis of flow data from CSV files.
-- **Demo data utility:** Includes a script to seed demonstration data.
+- **Machine Learning:** Uses a Random Forest classifier for network traffic classification.
+- **Network Flow Analysis:** Works with CICIDS2017-compatible network-flow features.
+- **Interactive Dashboard:** Streamlit interface with dashboard metrics, traffic analysis, security alerts, live monitoring interface, and model performance sections.
+- **MySQL Integration:** Stores and retrieves traffic information and security-related data.
+- **CSV Analysis:** Supports processing network-flow data from CSV files.
+- **Visualization:** Displays network traffic statistics and analysis through interactive charts.
+- **Demo Data:** Includes a utility for inserting demonstration data into the database.
 
-> **Note:** Live packet capture is not connected in the current version. The dashboard currently supports CSV analysis mode.
+> **Current limitation:** Automatic live packet capture and integration with the ML prediction pipeline are not yet implemented. The current application supports CSV-based traffic analysis and dashboard functionality. Live monitoring is planned for a future development stage.
 
 ## Tech Stack
 
-- Python
-- Streamlit
-- Pandas
-- Scikit-learn
-- Random Forest
-- CICIDS2017
-- CICFlowMeter
-- MySQL
-- SQLAlchemy
-- Plotly
+| Technology | Purpose |
+|---|---|
+| Python | Backend and ML processing |
+| Streamlit | Web dashboard |
+| Pandas | Data processing |
+| Scikit-learn | Machine learning |
+| Random Forest | Traffic classification |
+| CICIDS2017 | Network intrusion detection dataset |
+| CICFlowMeter | Network-flow feature extraction |
+| MySQL | Database |
+| SQLAlchemy | Database connectivity |
+| Plotly | Data visualization |
 
 ## Project Structure
 
 ```text
 Network-Intrusion-Detection-System/
+│
 ├── Dashboard/
 │   ├── app.py
 │   ├── database.py
 │   ├── predictor.py
 │   ├── requirements.txt
 │   ├── seed_demo_data.py
+│   │
 │   ├── components/
 │   ├── config/
 │   └── views/
+│
 ├── Model/
 │   ├── feature_names.pkl
 │   └── nids_random_forest.pkl
+│
 ├── .gitignore
 └── README.md
 ```
 
-The CICIDS2017 dataset, PCAP files, and generated flow CSVs are not included in this repository. Obtain the dataset separately from its official source before performing dataset-based analysis.
+The CICIDS2017 dataset, original PCAP files, and generated flow CSV files are not included in this repository. Obtain the dataset separately from its official source.
 
 ## Getting Started
 
-### 1. Clone the repository
+The following instructions explain how to set up and run the project on a Windows computer.
+
+### Prerequisites
+
+Install the following software:
+
+- Python 3.11
+- MySQL Server
+- Git
+- Anaconda or Miniconda (recommended)
+
+For the current CSV-analysis version, CICFlowMeter and Npcap are not required to run the Streamlit dashboard.
+
+### 1. Clone the Repository
+
+Open PowerShell or Command Prompt and execute:
 
 ```bash
 git clone https://github.com/ANISH-CHAUHAN105/Network-Intrusion-Detection-System.git
+```
+
+Navigate to the project directory:
+
+```bash
 cd Network-Intrusion-Detection-System
 ```
 
-### 2. Create and activate a Python environment
+### 2. Create a Python Environment
 
-You can use Conda:
+Using Conda:
 
 ```bash
 conda create -n nids python=3.11
+```
+
+Activate the environment:
+
+```bash
 conda activate nids
 ```
 
-### 3. Install dependencies
+### 3. Install Dependencies
+
+Navigate to the Dashboard directory:
 
 ```bash
 cd Dashboard
+```
+
+Install the required Python packages:
+
+```bash
 pip install -r requirements.txt
 ```
 
 ### 4. Configure MySQL
 
-Make sure MySQL Server is running and create the database:
+Make sure MySQL Server is installed and running.
+
+Open MySQL and create the project database:
 
 ```sql
 CREATE DATABASE nids_db;
 ```
 
-Set the database connection variables before starting the application.
+Configure the database connection using your local MySQL credentials.
 
 **PowerShell:**
 
@@ -103,46 +144,96 @@ set DB_PORT=3306
 set DB_NAME=nids_db
 ```
 
-You can use `Dashboard/.env.example` as a reference for the required variables. Do not commit your real password or other credentials.
+The database configuration in `database.py` must read these environment variables. If the application uses a different configuration method, update the connection settings accordingly.
 
-### 5. Run the dashboard
+If the database tables are not created automatically, initialize them using the project's database schema or initialization script.
 
-From inside the `Dashboard` directory:
+**Important:** Do not commit your actual database password or other sensitive credentials to GitHub.
+
+### 5. Run the Dashboard
+
+From inside the `Dashboard` directory, execute:
 
 ```bash
 streamlit run app.py
 ```
 
-Streamlit will display the local URL for opening the dashboard in your browser.
+Streamlit will start the application and display a local URL, usually:
+
+```text
+http://localhost:8501
+```
+
+Open this URL in your browser to access the NIDS dashboard.
 
 ## Machine Learning Model
 
-The repository includes the trained Random Forest model and its feature-name file in the `Model/` directory. The predictor loads these files to make predictions from compatible flow-feature data.
+The project uses a Random Forest classifier for network-flow-based intrusion detection.
 
-For reproducible predictions, input data must contain the same features and compatible preprocessing expected by the saved model.
+The `Model/` directory is intended to contain the trained model and its corresponding feature configuration.
+
+```text
+Model/
+├── feature_names.pkl
+└── nids_random_forest.pkl
+```
+
+The model requires compatible input features and preprocessing to generate predictions.
+
+The feature names, ordering, and preprocessing applied to incoming data must match the requirements of the trained model.
 
 ## Dataset
 
-This project uses the **CICIDS2017** intrusion-detection dataset. The dataset is not redistributed in this repository. Flow CSV files can be generated from PCAP data using CICFlowMeter, with feature names and formats compatible with the model.
+This project uses the **CICIDS2017** dataset, which contains labelled network traffic representing benign activities and various attack scenarios.
+
+Dataset source:
+
+[Canadian Institute for Cybersecurity – CICIDS2017](https://www.unb.ca/cic/datasets/ids-2017.html)
+
+The dataset is not included in this repository.
+
+CICFlowMeter can be used to extract network-flow features from the dataset's PCAP files. The extracted features must be compatible with the model's expected input format.
+
+## Running the Project on Another Computer
+
+To run the project on another Windows computer:
+
+1. Clone the GitHub repository.
+2. Install Python 3.11 and MySQL Server.
+3. Create and activate the Conda environment.
+4. Install dependencies using `requirements.txt`.
+5. Create the `nids_db` database in MySQL.
+6. Configure the local database credentials.
+7. Run the Streamlit application.
+
+The trained model and other required project files must be available in the repository or downloaded separately.
+
+Each computer requires its own local MySQL setup unless a shared database server is configured.
+
+No separate server or internet connection is required to run the application after the required software, dependencies, and project files have been installed. Internet access is required for the initial downloads.
+
+## Future Development
+
+The following features are planned for future development:
+
+- [ ] Complete Random Forest model training and evaluation.
+- [ ] Integrate ML predictions with the Streamlit application.
+- [ ] Integrate CICFlowMeter for automatic live packet capture.
+- [ ] Develop an automated flow-processing pipeline.
+- [ ] Connect live traffic records to the ML prediction model.
+- [ ] Store automatically generated predictions in MySQL.
+- [ ] Implement automatic security alert generation.
+- [ ] Add automatic dashboard updates for live monitoring.
+- [ ] Test the complete capture-to-prediction-to-dashboard workflow.
+- [ ] Improve portability with an automated Windows setup and startup script.
 
 ## Security
 
 - Keep database credentials private.
-- Use your own local environment variables for database configuration.
-- Do not upload datasets, packet captures, private traffic captures, or secret configuration files.
-
-## Current Project Status
-
-- Random Forest model: included
-- Streamlit dashboard: included
-- MySQL database integration: included
-- CSV analysis mode: supported
-- Live packet capture: not connected
+- Use environment variables or local configuration files for sensitive settings.
+- Do not upload private packet captures or sensitive network information.
+- Do not commit passwords, API keys, or other secret configuration files.
 
 ## Disclaimer
 
-This project is developed for academic and educational purposes. Model predictions are not a substitute for a complete production-grade network security solution.
-<<<<<<< HEAD
-
-=======
->>>>>>> adf3664a4acbb83c61cbd14aad7460eb045e2601
+This project is developed for academic and educational purposes. Its predictions are intended to assist in identifying potentially malicious network traffic and should not be considered a replacement for a complete production-grade network security solution.
