@@ -2,7 +2,7 @@ import streamlit as st
 import pandas as pd
 from sqlalchemy import text
 
-from database import engine
+from database import engine, initialize_database
 from config.style import load_css
 
 from views.dashboard import render_dashboard
@@ -22,6 +22,10 @@ st.set_page_config(
 
 # Load styling
 load_css()
+
+
+# Ensure the required MySQL tables exist before querying them
+initialize_database()
 
 
 # Database loader
