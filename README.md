@@ -155,13 +155,11 @@ Open `.env` in a text editor and replace `your_mysql_password` with your own MyS
 
 The application reads the settings from `.env`. The example values assume a local MySQL server and database named `nids_db`.
 
-Initialize the required tables by running this command once from the Dashboard directory:
+When you start the Streamlit application, it automatically creates the `traffic_logs` and `security_alerts` tables if they do not already exist. Existing records are not erased. You can also initialize them manually from the Dashboard directory with:
 
 ```bash
 python database.py
 ```
-
-This creates the `traffic_logs` and `security_alerts` tables if they do not already exist. It does not erase existing records.
 
 **Important:** Create the `nids_db` database in MySQL before running the initialization command. Never commit your real `.env` file or database password to GitHub.
 
