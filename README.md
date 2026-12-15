@@ -144,11 +144,26 @@ set DB_PORT=3306
 set DB_NAME=nids_db
 ```
 
-The database configuration in `database.py` must read these environment variables. If the application uses a different configuration method, update the connection settings accordingly.
+Create your local environment file from the example:
 
-If the database tables are not created automatically, initialize them using the project's database schema or initialization script.
+**PowerShell:**
+```powershell
+Copy-Item .env.example .env
+```
 
-**Important:** Do not commit your actual database password or other sensitive credentials to GitHub.
+Open `.env` in a text editor and replace `your_mysql_password` with your own MySQL password. Keep this file private; it is excluded from Git.
+
+The application reads the settings from `.env`. The example values assume a local MySQL server and database named `nids_db`.
+
+Initialize the required tables by running this command once from the Dashboard directory:
+
+```bash
+python database.py
+```
+
+This creates the `traffic_logs` and `security_alerts` tables if they do not already exist. It does not erase existing records.
+
+**Important:** Create the `nids_db` database in MySQL before running the initialization command. Never commit your real `.env` file or database password to GitHub.
 
 ### 5. Run the Dashboard
 
