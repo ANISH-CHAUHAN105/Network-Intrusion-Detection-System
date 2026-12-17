@@ -4,6 +4,7 @@ from sqlalchemy import text
 
 from database import engine, initialize_database
 from config.style import load_css
+from config.layout import render_header, render_footer
 
 from views.dashboard import render_dashboard
 from views.live_monitoring import render_live_monitoring
@@ -22,6 +23,9 @@ st.set_page_config(
 
 # Load styling
 load_css()
+
+# Display university and project header
+render_header()
 
 
 # Ensure the required MySQL tables exist before querying them
@@ -64,15 +68,14 @@ threat_rate = (
 
 
 
+
+
 # Sidebar
 with st.sidebar:
 
-    # Branding
+    # Project Branding
     st.title("🛡️ NIDS")
-
-    st.caption(
-        "NETWORK INTRUSION DETECTION SYSTEM"
-    )
+    st.caption("NETWORK INTRUSION DETECTION SYSTEM")
 
     st.divider()
 
@@ -93,18 +96,16 @@ with st.sidebar:
 
     st.divider()
 
-    # System status
+    # System Status
     st.markdown("### System Status")
 
     st.success("MySQL Database Connected")
-
     st.info("CSV Analysis Mode")
-
     st.warning("Live Packet Capture Not Connected")
 
     st.divider()
 
-    # Refresh button
+    # Refresh Button
     if st.button(
         "🔄 Refresh Data",
         width="stretch"
@@ -113,12 +114,6 @@ with st.sidebar:
         st.rerun()
 
     st.divider()
-
-    # Project information
-    st.caption("**NIDS Project**")
-    st.caption("Machine Learning Based Intrusion Detection")
-    st.caption("Random Forest | CICIDS2017")
-    st.caption("2026")
 
 
 # Page routing
@@ -143,3 +138,6 @@ elif page == "Security Alerts":
 
 elif page == "Model Performance":
     render_model_performance()
+
+# Display project footer
+render_footer()
